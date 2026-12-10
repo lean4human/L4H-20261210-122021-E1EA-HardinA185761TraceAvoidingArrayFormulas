@@ -24,6 +24,30 @@
           "value": "这些公式用两个初值确定每个正指标处的精确计数，并给出有理生成函数和可直接代入计算的闭式。"
         }
       },
+      "review": {
+        "boundary_cases": "There is a single column of block origins and no wrapping. Index zero supplies only the zero series coefficient. The initial terms are at one and two, and the first recurrence application is at three.",
+        "correspondence": {
+          "conclusion": "The target asserts the two initial values, the integer recurrence, the identity for the rational formal generating function, and the closed form as a real equality using the positive square root of seventeen.",
+          "correspondence": "Every formula in both accepted languages agrees with the frozen English manuscript and its corresponding Lean conjunct. Exact manuscript and Lean substrings anchor the definition rows and all proof obligations.",
+          "definitions": "Matrices have n + 1 labeled rows, two labeled columns, and binary entries. Integer traces of contiguous 2-by-2 blocks are compared at side-adjacent origins. The series uses their natural counts as rational coefficients.",
+          "hypotheses": "Open boundaries and strictly positive sequence indices follow the definition and offset. The recurrence starts at n = 3, the first index with two earlier positive terms, and the closed form starts at n = 1.",
+          "reviewer": "site-review-AaNNdHW7fQWyAV5UJFUSYvNCH9tFGo-fEAwZIaiUaNc",
+          "scope": "This review covers A185761 at fixed width two. The related width-three, width-four and width-five entries are separate registered questions. The parent table is a cross-reference.",
+          "source_statement": "The A185761 description, DATA and OFFSET 1,1 fix the literal arrays and the initial terms. The FORMULA section contains the empirical recurrence and Barker’s dated ordinary generating function and real closed form."
+        },
+        "dependencies": "The target relies on Mathlib traces, real square roots, and formal power-series inversion. The cited fixed TrureTuring result is a separate proof dependency used by the proposed submission.",
+        "domains": "Lean uses Fin indices for the labeled binary matrices, integer block entries and recurrence arithmetic, rational formal power series for the generating function, and real numbers for the closed form.",
+        "evidence": {
+          "audit_sha256": "8b5d9097d34bfb5e531e8d97afb8df56115c3120fcd3f5930a8792b316294455",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b6c6ab712a58bf8855995981d7ffb2bfd33f779780ef7f3f1163e3608ea13d6d"
+        },
+        "nonvacuity": "There is a contiguous block at n = 1 and a feasible vertical neighbor pair at n = 2. The source publishes positive counts for these arrays, and the formal denominator has invertible constant term one.",
+        "preparer": "site-publication-74d7faa7133def868d4a8bf740671f64cfded509",
+        "reviewer": "site-review-AaNNdHW7fQWyAV5UJFUSYvNCH9tFGo-fEAwZIaiUaNc",
+        "source_sha256": "1f9bec0619e288412af66c8da3f774c23a789bff2b8ec4a2c66d2cca48a25c62",
+        "target_digest": "0a12177015bea9df67419efe69d887bafc18b172bf9dbe93a98937fc031ec843"
+      },
       "source": {
         "authors": [
           "R. H. Hardin",
@@ -35,7 +59,7 @@
         "revision": "74d7faa7133def868d4a8bf740671f64cfded509",
         "sha256": "1f9bec0619e288412af66c8da3f774c23a789bff2b8ec4a2c66d2cca48a25c62"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a12177015bea9df67419efe69d887bafc18b172bf9dbe93a98937fc031ec843"
     }
   }
