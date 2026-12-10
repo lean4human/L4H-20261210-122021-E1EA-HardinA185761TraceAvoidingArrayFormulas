@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n)$ count the $(n+1)\\times 2$ arrays with entries in $\\{0,1\\}$",
+      "id": "array-count",
+      "lean_fragment": "noncomputable def HardinA185761Target.count (n : ℕ) : ℕ := Nat.card {a : (Matrix (Fin (n + 1)) (Fin 2) (Fin 2)) // HardinA185761Target.valid a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in which any two contiguous $2\\times 2$ blocks whose upper-left corners are horizontally or vertically adjacent have distinct traces. The trace is the sum of the two main-diagonal entries as integers. The array positions are fixed and adjacency does not wrap around. At width two there is one column of block origins, so only vertical comparisons occur.",
+      "id": "neighboring-traces",
+      "lean_fragment": "def HardinA185761Target.block {n : ℕ} (a : (Matrix (Fin (n + 1)) (Fin 2) (Fin 2))) (i : Fin n) (j : Fin 1) :\n    Matrix (Fin 2) (Fin 2) ℤ :=\n  fun u v => ((a (if u = 0 then i.castSucc else i.succ)\n    (if v = 0 then j.castSucc else j.succ)).val : ℤ)\n\ndef HardinA185761Target.valid {n : ℕ} (a : (Matrix (Fin (n + 1)) (Fin 2) (Fin 2))) : Prop :=\n  (∀ (i i' : Fin n) (j : Fin 1),\n    i'.val = i.val + 1 → Matrix.trace (HardinA185761Target.block a i j) ≠ Matrix.trace (HardinA185761Target.block a i' j)) ∧\n  (∀ (i : Fin n) (j j' : Fin 1),\n    j'.val = j.val + 1 → Matrix.trace (HardinA185761Target.block a i j) ≠ Matrix.trace (HardinA185761Target.block a i j'))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ in $\\mathbb{Q}[[x]]$.",
+      "id": "series-definition",
+      "lean_fragment": "noncomputable def HardinA185761Target.generatingSeries : PowerSeries ℚ :=\n  PowerSeries.mk (fun n : ℕ => if n = 0 then 0 else (HardinA185761Target.count n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $a(1)=16$ and $a(2)=40$, and that for every $n\\ge 3$,",
+      "id": "initial-values",
+      "lean_fragment": "  HardinA185761Target.count 1 = 16 ∧ HardinA185761Target.count 2 = 40 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that for every $n\\ge 3$,\n$$a(n)=a(n-1)+4a(n-2).$$",
+      "id": "recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 3 ≤ n →\n    (HardinA185761Target.count n : ℤ) = (HardinA185761Target.count (n - 1) : ℤ) + 4 * (HardinA185761Target.count (n - 2) : ℤ)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show also that the ordinary generating function is\n$$A(x)=\\frac{8x(2+3x)}{1-x-4x^2}.$$",
+      "id": "ogf-identity",
+      "lean_fragment": "  (let X : PowerSeries ℚ := PowerSeries.X\n   HardinA185761Target.generatingSeries = (8 * X * (2 + 3 * X)) *\n     (1 - X - 4 * X ^ 2)⁻¹) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that, for every $n\\ge 1$, the real closed form is\n$$a(n)=\\frac{2^{-n}\\bigl((1-\\sqrt{17})^n(-13+3\\sqrt{17})+(1+\\sqrt{17})^n(13+3\\sqrt{17})\\bigr)}{\\sqrt{17}}.$$",
+      "id": "real-closed-form",
+      "lean_fragment": "  (∀ n : ℕ, 1 ≤ n →\n    (HardinA185761Target.count n : ℝ) =\n      ((2 : ℝ)⁻¹ ^ n *\n        ((1 - Real.sqrt 17) ^ n * (-13 + 3 * Real.sqrt 17) +\n         (1 + Real.sqrt 17) ^ n * (13 + 3 * Real.sqrt 17))) / Real.sqrt 17)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-74d7faa7133def868d4a8bf740671f64cfded509",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the literal finite-array cardinality and binds its first two values, recurrence, rational formal generating function and real closed form in one proposition. The registered result at TrureTuring revision 1161e97e2525bf5f234321685d4420c8c52f30a4 corresponds to the entire conjunction.",
+      "credit": "R. H. Hardin authored the OEIS entry on 3 February 2011. OEIS labels the recurrence empirical and credits Colin Barker with the generating-function and closed-form conjectures on 22 February 2018. The fixed TrureTuring declaration provides the formal proof.",
+      "motivation": "A185761 lists counts of binary arrays of width two under a local constraint on neighboring traces. Its recurrence and two explicit formulas describe the count for every positive index.",
+      "statement": "Show that $a(1)=16$ and $a(2)=40$, and that for every $n\\ge 3$,\n$$a(n)=a(n-1)+4a(n-2).$$\nShow also that the ordinary generating function is\n$$A(x)=\\frac{8x(2+3x)}{1-x-4x^2}.$$\nand that, for every $n\\ge 1$, the real closed form is\n$$a(n)=\\frac{2^{-n}\\bigl((1-\\sqrt{17})^n(-13+3\\sqrt{17})+(1+\\sqrt{17})^n(13+3\\sqrt{17})\\bigr)}{\\sqrt{17}}.$$",
+      "title": "Conjectural formulas for width-two trace-avoiding binary arrays (OEIS A185761)"
+    },
+    "zh": {
+      "contribution": "Lean 直接定义满足条件的有限数组总数，再将两个初值、递推、有理系数形式幂级数恒等式和实数闭式合为一个命题。固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 中已登记的 TrureTuring 声明覆盖全部结论。",
+      "credit": "R. H. Hardin 于 2011 年 2 月 3 日发表该 OEIS 条目。原文将递推列为经验公式，并将生成函数与闭式猜想归于 Colin Barker，日期为 2018 年 2 月 22 日。固定的 TrureTuring 声明给出形式化证明。",
+      "motivation": "OEIS A185761 统计宽度为二、相邻二阶子块的迹互异的二元数组。经验递推和两种显式公式共同描述每个正指标处的计数。",
+      "statement": "证明 $a(1)=16$、$a(2)=40$，并且对每个 $n\\ge 3$，\n$$a(n)=a(n-1)+4a(n-2).$$\n再证明普通生成函数为\n$$A(x)=\\frac{8x(2+3x)}{1-x-4x^2}.$$\n且对每个 $n\\ge 1$，在实数中有如下闭式。\n$$a(n)=\\frac{2^{-n}\\bigl((1-\\sqrt{17})^n(-13+3\\sqrt{17})+(1+\\sqrt{17})^n(13+3\\sqrt{17})\\bigr)}{\\sqrt{17}}.$$",
+      "title": "OEIS A185761 中宽度为 2 的避迹二元数组计数公式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122021-E1EA-HardinA185761TraceAvoidingArrayFormulas",
+  "review_scope": {
+    "boundary_cases": "There is a single column of block origins and no wrapping. Index zero supplies only the zero series coefficient. The initial terms are at one and two, and the first recurrence application is at three.",
+    "correspondence": {
+      "conclusion": "The target asserts the two initial values, the integer recurrence, the identity for the rational formal generating function, and the closed form as a real equality using the positive square root of seventeen.",
+      "correspondence": "Every formula in both accepted languages agrees with the frozen English manuscript and its corresponding Lean conjunct. Exact manuscript and Lean substrings anchor the definition rows and all proof obligations.",
+      "definitions": "Matrices have n + 1 labeled rows, two labeled columns, and binary entries. Integer traces of contiguous 2-by-2 blocks are compared at side-adjacent origins. The series uses their natural counts as rational coefficients.",
+      "hypotheses": "Open boundaries and strictly positive sequence indices follow the definition and offset. The recurrence starts at n = 3, the first index with two earlier positive terms, and the closed form starts at n = 1.",
+      "reviewer": "site-review-AaNNdHW7fQWyAV5UJFUSYvNCH9tFGo-fEAwZIaiUaNc",
+      "scope": "This review covers A185761 at fixed width two. The related width-three, width-four and width-five entries are separate registered questions. The parent table is a cross-reference.",
+      "source_statement": "The A185761 description, DATA and OFFSET 1,1 fix the literal arrays and the initial terms. The FORMULA section contains the empirical recurrence and Barker’s dated ordinary generating function and real closed form."
+    },
+    "dependencies": "The target relies on Mathlib traces, real square roots, and formal power-series inversion. The cited fixed TrureTuring result is a separate proof dependency used by the proposed submission.",
+    "domains": "Lean uses Fin indices for the labeled binary matrices, integer block entries and recurrence arithmetic, rational formal power series for the generating function, and real numbers for the closed form.",
+    "nonvacuity": "There is a contiguous block at n = 1 and a feasible vertical neighbor pair at n = 2. The source publishes positive counts for these arrays, and the formal denominator has invertible constant term one.",
+    "preparer": "site-publication-74d7faa7133def868d4a8bf740671f64cfded509",
+    "reviewer": "site-review-AaNNdHW7fQWyAV5UJFUSYvNCH9tFGo-fEAwZIaiUaNc",
+    "source_sha256": "1f9bec0619e288412af66c8da3f774c23a789bff2b8ec4a2c66d2cca48a25c62",
+    "target_digest": "0a12177015bea9df67419efe69d887bafc18b172bf9dbe93a98937fc031ec843"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin",
+      "Colin Barker"
+    ],
+    "locator": "A185761, sequence description, DATA and OFFSET 1,1, and FORMULA. The FORMULA field gives the empirical recurrence and Colin Barker’s 22 February 2018 conjectures for the ordinary generating function and closed form.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin authored OEIS entry A185761 and its linked table. The recurrence is labeled empirical in the entry. The entry attributes the generating function and closed form to Colin Barker on 22 February 2018. The cited TrureTuring theorem proves both initial values, the full recurrence, the generating function and the real closed form.",
+    "revision": "74d7faa7133def868d4a8bf740671f64cfded509",
+    "sha256": "1f9bec0619e288412af66c8da3f774c23a789bff2b8ec4a2c66d2cca48a25c62"
+  },
+  "source_digest": "1f9bec0619e288412af66c8da3f774c23a789bff2b8ec4a2c66d2cca48a25c62",
+  "sources": {
+    "README.md": {
+      "sha256": "1f9bec0619e288412af66c8da3f774c23a789bff2b8ec4a2c66d2cca48a25c62"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Real.Sqrt\nimport Mathlib.LinearAlgebra.Matrix.Trace\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\ndef HardinA185761Target.block {n : ℕ} (a : (Matrix (Fin (n + 1)) (Fin 2) (Fin 2))) (i : Fin n) (j : Fin 1) :\n    Matrix (Fin 2) (Fin 2) ℤ :=\n  fun u v => ((a (if u = 0 then i.castSucc else i.succ)\n    (if v = 0 then j.castSucc else j.succ)).val : ℤ)\n\ndef HardinA185761Target.valid {n : ℕ} (a : (Matrix (Fin (n + 1)) (Fin 2) (Fin 2))) : Prop :=\n  (∀ (i i' : Fin n) (j : Fin 1),\n    i'.val = i.val + 1 → Matrix.trace (HardinA185761Target.block a i j) ≠ Matrix.trace (HardinA185761Target.block a i' j)) ∧\n  (∀ (i : Fin n) (j j' : Fin 1),\n    j'.val = j.val + 1 → Matrix.trace (HardinA185761Target.block a i j) ≠ Matrix.trace (HardinA185761Target.block a i j'))\n\nnoncomputable def HardinA185761Target.count (n : ℕ) : ℕ := Nat.card {a : (Matrix (Fin (n + 1)) (Fin 2) (Fin 2)) // HardinA185761Target.valid a}\n\nnoncomputable def HardinA185761Target.generatingSeries : PowerSeries ℚ :=\n  PowerSeries.mk (fun n : ℕ => if n = 0 then 0 else (HardinA185761Target.count n : ℚ))\n\ndef wishpool_target_prop : Prop :=\n  HardinA185761Target.count 1 = 16 ∧ HardinA185761Target.count 2 = 40 ∧\n  (∀ n : ℕ, 3 ≤ n →\n    (HardinA185761Target.count n : ℤ) = (HardinA185761Target.count (n - 1) : ℤ) + 4 * (HardinA185761Target.count (n - 2) : ℤ)) ∧\n  (let X : PowerSeries ℚ := PowerSeries.X\n   HardinA185761Target.generatingSeries = (8 * X * (2 + 3 * X)) *\n     (1 - X - 4 * X ^ 2)⁻¹) ∧\n  (∀ n : ℕ, 1 ≤ n →\n    (HardinA185761Target.count n : ℝ) =\n      ((2 : ℝ)⁻¹ ^ n *\n        ((1 - Real.sqrt 17) ^ n * (-13 + 3 * Real.sqrt 17) +\n         (1 + Real.sqrt 17) ^ n * (13 + 3 * Real.sqrt 17))) / Real.sqrt 17)\n",
+    "state": "preparing",
+    "target_digest": "0a12177015bea9df67419efe69d887bafc18b172bf9dbe93a98937fc031ec843"
+  },
+  "target_id": "proposition"
+}

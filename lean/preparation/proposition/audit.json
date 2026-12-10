@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the matrix has two rows and one block origin. The count definition can also take zero, which supplies no additional positive-index formula obligation.",
+      "clause": "array-count",
+      "conclusion": "Nat.card takes the number of qualifying labeled matrices. The domain is finite and each qualifying assignment contributes one count.",
+      "definitions": "Matrix rows and columns are Fin (n + 1) and Fin 2. The entry type Fin 2 has exactly the two values zero and one, with position labels kept fixed.",
+      "dependencies": "This definition uses Mathlib matrices and finite indices and the locally defined valid predicate over integer block traces.",
+      "hypotheses": "The subtype is filtered by valid, which imposes exactly the contiguous neighboring-block trace inequality with ordinary open boundaries.",
+      "nonvacuity": "At n = 1 a single block has no neighboring block. Binary assignments are admitted and give a nonempty finite subtype.",
+      "quantifiers": "Each source index is an integer at least one. The count takes a natural index, and all assertions about that count use indices in the specified positive range.",
+      "scope_and_credit": "The dimensions and binary objects are those of the description of Hardin’s A185761. The independently indexed width-three, width-four and width-five counts lie outside this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right or bottom boundary has no wraparound. Fin 1 admits only column origin zero, so the horizontal antecedent is impossible at width two.",
+      "clause": "neighboring-traces",
+      "conclusion": "The conjunction of the vertical and horizontal trace tests filters exactly the arrays described by A185761. Trace inequality is symmetric in the pair.",
+      "definitions": "The block takes consecutive rows and columns via castSucc and succ, lifts the binary values to integers, and Matrix.trace sums the two main-diagonal entries.",
+      "dependencies": "Both comparisons use the exact same local integer block constructor and Mathlib Matrix.trace. The coordinate steps compare natural values of finite indices.",
+      "hypotheses": "The origins share the other coordinate and differ by exactly one in the chosen coordinate. The integer traces are required to differ whenever that adjacency condition holds.",
+      "nonvacuity": "The vertical constraint is active at n = 2. For instance the all-zero array has equal successive traces and is excluded, while the source data exhibit valid arrays.",
+      "quantifiers": "For each array, valid quantifies over every ordered pair of feasible origins in each axis direction. The positive step enumerates each undirected neighbor pair once.",
+      "scope_and_credit": "The comparison rule follows the A185761 description. Its width-two specialization retains all applicable vertical comparisons and adds no identifications between arrays.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 0 branch gives coefficient zero independently of what the auxiliary array count returns at zero. At exponent one the coefficient is count 1.",
+      "clause": "series-definition",
+      "conclusion": "The resulting coefficient rule is exactly the ordinary sum of a(n) times x to the power n starting at n = 1, with a rational coefficient at each degree.",
+      "definitions": "A(x) is represented by PowerSeries ℚ built with PowerSeries.mk. Natural counts are embedded canonically in the rational coefficient ring.",
+      "dependencies": "The series uses Mathlib PowerSeries.mk and the local literal count. Its definition is independent of the proposed recurrence and of the claimed quotient.",
+      "hypotheses": "The OEIS offset supplies the positive starting index. The formal-series definition assumes neither numerical values of x nor analytic convergence.",
+      "nonvacuity": "The first positive coefficient is the specified count of sixteen. The series therefore has an actual positive-degree contribution.",
+      "quantifiers": "Every nonnegative exponent is assigned a coefficient. The index-zero coefficient is set to zero and the coefficient at each positive exponent is its count.",
+      "scope_and_credit": "The positive index aligns the OEIS offset and the presentation of Barker’s generating function. This sets up the formal identity for width two alone.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one means a 2-by-2 array and index two means a 3-by-2 array. No count at index zero is claimed in either these conjuncts or the source offset.",
+      "clause": "initial-values",
+      "conclusion": "The separate equalities assert count 1 = 16 and count 2 = 40, exactly the two leading entries printed in the A185761 data.",
+      "definitions": "Both left sides are natural cardinalities of the same literal valid-matrix subtype. The data indexing comes from the source offset 1,1.",
+      "dependencies": "The two assertions use only the local count definition and natural numerals. The recurrence is a separate conjunct and supplies neither initial value as a premise.",
+      "hypotheses": "Each equality uses binary entries and the neighboring-trace condition built into count. No initial terms are assumed as external premises.",
+      "nonvacuity": "These are unconditional numerical claims on actual finite arrays. The first has no neighboring origins and the second has a vertical neighboring pair.",
+      "quantifiers": "The first two conjuncts assert two fixed equalities at indices one and two, with no universal quantifier or auxiliary hypothesis needed.",
+      "scope_and_credit": "OEIS credits Hardin as entry author and presents these as data. The frozen proposition makes both equalities explicit, and the separate pinned result proves them.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 3 the right side uses the two displayed initial counts. No recurrence constraint at n = 1 or n = 2 is added.",
+      "clause": "recurrence",
+      "conclusion": "Lean asserts an equality with coefficient one on count (n - 1) and coefficient four on count (n - 2), matching the empirical formula in the entry.",
+      "definitions": "Each term is the same width-two cardinality at its indicated index, embedded in ℤ. The predecessor indices n minus one and n minus two use natural subtraction.",
+      "dependencies": "The statement uses integer casts from count and ordinary integer addition and multiplication. The initial-value assertions remain separate conjuncts.",
+      "hypotheses": "The sole additional hypothesis is 3 ≤ n. It ensures both predecessors are genuine positive source indices, with no truncation effect.",
+      "nonvacuity": "The domain includes n = 3 and all larger naturals. The source’s third datum of 104 agrees with 40 plus four times 16 at that first index.",
+      "quantifiers": "Every natural n at least three is covered. This is the full positive range on which both predecessor indices from the empirical recurrence are at least one.",
+      "scope_and_credit": "The OEIS FORMULA line is labeled Empirical and has no separate attribution there. This recurrence is outside Barker’s dated two-formula block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The numerator vanishes at degree zero and the inverse has constant coefficient one. The zero constant coefficient matches the source offset.",
+      "clause": "ogf-identity",
+      "conclusion": "The numerator 8X(2 + 3X) and denominator 1 - X - 4X² match the first formula in Barker’s FORMULA block exactly.",
+      "definitions": "The left side is generatingSeries over ℚ. The quotient on the right is multiplication by the formal inverse of the denominator.",
+      "dependencies": "PowerSeries.X and formal inversion from Mathlib are used with the literal generatingSeries. The recurrence is another conclusion of the same proposition.",
+      "hypotheses": "The denominator has constant coefficient one, so it is a unit over the rational formal series. The clause needs no analytic region of convergence.",
+      "nonvacuity": "The denominator is invertible as a formal series, and the equality constrains the full nonzero series whose first positive coefficient is sixteen.",
+      "quantifiers": "The clause is an equality of formal power series, hence covers coefficients at every degree. The local X is the formal indeterminate.",
+      "scope_and_credit": "The ordinary generating function is the first of two conjectures explicitly attributed in OEIS to Colin Barker on 22 February 2018.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included and index zero is excluded by the source offset. The negative base 1 minus √17 is raised to a natural exponent.",
+      "clause": "real-closed-form",
+      "conclusion": "Both root signs, the associated coefficients -13 + 3√17 and 13 + 3√17, the outer factor 2⁻ⁿ, and the final divisor √17 agree with the source.",
+      "definitions": "The count is embedded into ℝ and Real.sqrt 17 is the positive square root. The factor 2 to the power minus n is the nth power of the real reciprocal of two.",
+      "dependencies": "The clause uses the literal count, real coercion, natural powers, Real.sqrt and real division. It introduces no branch choice or extra parameter.",
+      "hypotheses": "The only index hypothesis is positivity. The square root is positive and nonzero, so the displayed division has its ordinary real meaning.",
+      "nonvacuity": "The predicate 1 ≤ n holds at one and at all larger indices, and the real expression is defined at every one of those indices.",
+      "quantifiers": "The equality holds for each natural n with 1 ≤ n. Its two nth powers and its reciprocal-of-two power all use that same index.",
+      "scope_and_credit": "The closed form is the second formula within Barker’s 22 February 2018 conjecture block and applies only to the width-two A185761 sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b6c6ab712a58bf8855995981d7ffb2bfd33f779780ef7f3f1163e3608ea13d6d",
+  "repository": "lean4human/L4H-20261210-122021-E1EA-HardinA185761TraceAvoidingArrayFormulas",
+  "reviewer_operation": "site-review-AaNNdHW7fQWyAV5UJFUSYvNCH9tFGo-fEAwZIaiUaNc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the archived OEIS A185761 description, DATA, OFFSET and each line in FORMULA with the English frozen README, both decoded publication languages and the frozen Lean target. The literal array count and series definitions, both initial terms, the empirical recurrence, and both dated Barker formulas all have exact manuscript and Lean anchors below. Each correspondence preserves the index bounds, types, coefficient and sign choices, and conjunction direction. The companion widths have separate OEIS entries and the parent table link is contextual.",
+  "source_digest": "1f9bec0619e288412af66c8da3f774c23a789bff2b8ec4a2c66d2cca48a25c62",
+  "target_id": "proposition"
+}
