@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122021-E1EA-HardinA185761TraceAvoidingArrayFormulas",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that $a(1)=16$ and $a(2)=40$, and that for every $n\\ge 3$,\n$$a(n)=a(n-1)+4a(n-2).$$\nShow also that the ordinary generating function is\n$$A(x)=\\frac{8x(2+3x)}{1-x-4x^2}.$$\nand that, for every $n\\ge 1$, the real closed form is\n$$a(n)=\\frac{2^{-n}\\bigl((1-\\sqrt{17})^n(-13+3\\sqrt{17})+(1+\\sqrt{17})^n(13+3\\sqrt{17})\\bigr)}{\\sqrt{17}}.$$",
+          "title": "Conjectural formulas for width-two trace-avoiding binary arrays (OEIS A185761)",
+          "value": "The formulas determine the exact count at every positive index from two initial values and give both a rational generating function and a direct expression for the count."
+        },
+        "zh": {
+          "statement": "证明 $a(1)=16$、$a(2)=40$，并且对每个 $n\\ge 3$，\n$$a(n)=a(n-1)+4a(n-2).$$\n再证明普通生成函数为\n$$A(x)=\\frac{8x(2+3x)}{1-x-4x^2}.$$\n且对每个 $n\\ge 1$，在实数中有如下闭式。\n$$a(n)=\\frac{2^{-n}\\bigl((1-\\sqrt{17})^n(-13+3\\sqrt{17})+(1+\\sqrt{17})^n(13+3\\sqrt{17})\\bigr)}{\\sqrt{17}}.$$",
+          "title": "OEIS A185761 中宽度为 2 的避迹二元数组计数公式猜想",
+          "value": "这些公式用两个初值确定每个正指标处的精确计数，并给出有理生成函数和可直接代入计算的闭式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin",
+          "Colin Barker"
+        ],
+        "locator": "A185761, sequence description, DATA and OFFSET 1,1, and FORMULA. The FORMULA field gives the empirical recurrence and Colin Barker’s 22 February 2018 conjectures for the ordinary generating function and closed form.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin authored OEIS entry A185761 and its linked table. The recurrence is labeled empirical in the entry. The entry attributes the generating function and closed form to Colin Barker on 22 February 2018. The cited TrureTuring theorem proves both initial values, the full recurrence, the generating function and the real closed form.",
+        "revision": "74d7faa7133def868d4a8bf740671f64cfded509",
+        "sha256": "1f9bec0619e288412af66c8da3f774c23a789bff2b8ec4a2c66d2cca48a25c62"
+      },
+      "state": "preparing",
+      "target_digest": "0a12177015bea9df67419efe69d887bafc18b172bf9dbe93a98937fc031ec843"
+    }
+  }
 }
